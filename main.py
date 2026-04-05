@@ -7,9 +7,8 @@ def main():
     """Main entry point for the Othello game"""
     try:
         root = tk.Tk()
-        
-        # You can adjust AI difficulty here (depth 4-8 recommended)
-        AI_DIFFICULTY = 6  # 4=easy, 6=medium, 8=hard
+
+        AI_DIFFICULTY = 6  # 4=easy, 6=medium, 8=hard (the more the number the longer it takes for the AI to compute its move)
         
         game_gui = OthelloGUI(root, ai_depth=AI_DIFFICULTY)
         root.mainloop()
