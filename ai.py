@@ -3,12 +3,13 @@
 
 import math
 import copy
-from constants import BOARD_SIZE, BLACK, WHITE, AI_MAX_DEPTH
+from constants import BOARD_SIZE, BLACK, WHITE, DIRECTIONS
+
 
 class OthelloAI:
     """AI using Minimax with depth limit and heuristic evaluation"""
-    
-    def __init__(self, max_depth=AI_MAX_DEPTH):
+
+    def __init__(self, max_depth=6):
         self.max_depth = max_depth
 
     def evaluate_board(self, board, ai_player):
@@ -19,7 +20,7 @@ class OthelloAI:
         ai_score = 0
         human_score = 0
         corners = [(0, 0), (0, 7), (7, 0), (7, 7)]
-        
+
         for i in range(BOARD_SIZE):
             for j in range(BOARD_SIZE):
                 if board[i][j] == ai_player:
@@ -44,7 +45,7 @@ class OthelloAI:
             return self.evaluate_board(board, ai_player), None
 
         best_move = None
-        
+
         if maximizing_player:  # AI's turn
             max_eval = -math.inf
             for move in valid_moves:
@@ -55,7 +56,7 @@ class OthelloAI:
                     max_eval = eval
                     best_move = move
             return max_eval, best_move
-            
+
         else:  # Human's turn (minimizing)
             min_eval = math.inf
             for move in valid_moves:

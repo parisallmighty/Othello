@@ -3,9 +3,10 @@
 
 from constants import BOARD_SIZE, EMPTY, BLACK, WHITE, DIRECTIONS
 
+
 class OthelloGame:
     """Handles all game rules and board state"""
-    
+
     def __init__(self):
         self.board = [[EMPTY] * BOARD_SIZE for _ in range(BOARD_SIZE)]
         # Initial position
@@ -59,7 +60,7 @@ class OthelloGame:
 
     def game_over(self, board):
         """Check if game has ended"""
-        return (not self.get_valid_moves(board, BLACK) and 
+        return (not self.get_valid_moves(board, BLACK) and
                 not self.get_valid_moves(board, WHITE))
 
     def get_winner(self, board):
