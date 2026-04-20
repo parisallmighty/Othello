@@ -81,9 +81,9 @@ class OthelloGUI:
         for i in range(BOARD_SIZE):
             for j in range(BOARD_SIZE):
                 if self.game.board[i][j] == BLACK:
-                    self.draw_circle(i, j, "black", "white")
+                    self.draw_circle(i, j, "black", "black")
                 elif self.game.board[i][j] == WHITE:
-                    self.draw_circle(i, j, "white", "gray")
+                    self.draw_circle(i, j, "white", "white")
 
         # Update score display
         black_count = sum(row.count(BLACK) for row in self.game.board)
