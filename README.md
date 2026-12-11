@@ -174,7 +174,7 @@ Holding SW1 for 1 second restarts from the mode screen.
 ## Project structure
 
 ```
-Othello/
+othello-led-board-tm4c123/
 ├── firmware/                # Keil uVision project for the TM4C123
 │   ├── othello.uvprojx      # open this in Keil
 │   ├── main.c               # startup, calibration, scan loop, LED output, serial log
